@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil | OAuth2.0</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4285F4;
+            --bg: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --danger: #ef4444;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg);
+            background-image: radial-gradient(circle at top right, rgba(66, 133, 244, 0.05), transparent);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .avatar-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+        }
+
+        .avatar {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            padding: 4px;
+            background: var(--bg);
+        }
+
+        .status-badge {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 20px;
+            height: 20px;
+            background: #10b981;
+            border-radius: 50%;
+            border: 3px solid #1e293b;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            margin: 0 0 0.5rem;
+            font-weight: 600;
+        }
+
+        .email {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 1rem;
+            text-align: left;
+            margin-bottom: 2.5rem;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .logout-btn {
+            display: inline-block;
+            padding: 12px 32px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .logout-btn:hover {
+            background: var(--danger);
+            color: white;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-card">
+        <div class="avatar-container">
+            <img class="avatar" src="{{ user.profile_pic }}" alt="Avatar de {{ user.name }}">
+            <div class="status-badge"></div>
+        </div>
+        
+        <h1>{{ user.name }}</h1>
+        <p class="email">{{ user.email }}</p>
+
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="label">ID da Conta</span>
+                <span class="value">{{ user.id }}</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Status de Autenticação</span>
+                <span class="value">Verificado via Google</span>
+            </div>
+        </div>
+
+        <a href="/logout" class="logout-btn">Sair da Conta</a>
+    </div>
+</body>
+</html>
